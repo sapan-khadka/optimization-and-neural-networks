@@ -1,0 +1,33 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+venv/
+.pytest_cache/
+
+# macOS
+.DS_Store
+
+# IDE
+.vscode/
+.idea/
+
+# Credentials
+.env
+.env.*
+*.pem
+*.key
+
+# Academic and personal files
+*.zip
+*.mp4
+*.mov
+*.docx
+PeerReview*
+Final_Report*
+*backup*
+
+# Generated model artifacts
+*.keras
+*.joblib

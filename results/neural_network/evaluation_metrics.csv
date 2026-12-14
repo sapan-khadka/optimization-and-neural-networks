@@ -1,0 +1,2 @@
+accuracy,precision,recall,specificity,f1_score,roc_auc,true_negative,false_positive,false_negative,true_positive
+0.9883720930232558,1.0,0.96875,1.0,0.9841269841269841,0.9976851851851852,54,0,1,31
