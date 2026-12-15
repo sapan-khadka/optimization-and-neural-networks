@@ -211,6 +211,16 @@ References:
 - [UCI Machine Learning Repository](https://archive.ics.uci.edu/dataset/17/breast+cancer+wisconsin+diagnostic)
 - [Scikit-learn dataset documentation](https://scikit-learn.org/stable/modules/generated/sklearn.datasets.load_breast_cancer.html)
 
+## License
+
+Original project code and documentation are licensed under
+the [MIT License](LICENSE).
+
+Third-party datasets retain their respective ownership
+and applicable licensing terms. Permission to redistribute
+the Part 1 experimental dataset was confirmed with the
+course instructor.
+
 ## Author
 
 Sapan Khadka
