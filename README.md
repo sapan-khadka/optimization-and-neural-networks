@@ -20,7 +20,8 @@ This project consists of two experimental studies:
 | Polynomial experiments | 18 |
 | Baseline GD final MSE | 19.7218 |
 | Baseline SGD final MSE | 19.7554 |
-| Best polynomial MSE | 0.7536 |
+| Best polynomial training MSE | 0.753197 |
+| Final MSE of best configuration | 0.753598 |
 | Neural network accuracy | 98.84% |
 | Precision | 100% |
 | Recall | 96.88% |
@@ -67,6 +68,11 @@ TensorFlow and Keras.
 - 569 samples
 - 30 numerical input features
 - Binary classification: benign or malignant
+- Class distribution: 357 benign and 212 malignant samples
+- Training set: 398 samples
+- Validation set: 85 samples
+- Test set: 86 samples
+- Feature scaling fitted exclusively on training data
 
 ### Architecture
 
@@ -109,6 +115,22 @@ Training configuration:
 - TensorFlow
 - Keras
 
+## Testing and Continuous Integration
+
+The project includes 17 automated tests:
+
+- 8 tests for gradient-based optimization.
+- 9 tests for dataset preparation and preprocessing.
+
+Run the automated tests locally:
+
+```bash
+python -m pip install -r requirements-dev.txt
+python -m pytest tests/ -v
+```
+
+GitHub Actions verifies dependency compatibility, automated tests, all 18 optimization experiments, and dataset preparation on Ubuntu with Python 3.14.
+
 ## Installation
 
 Clone the repository and create a virtual environment:
@@ -145,9 +167,15 @@ Generated model and scaler files are excluded from Git.
 
 - The optimizers were compared using unequal update counts.
 - Polynomial fitting was evaluated on the training dataset.
-- The neural network exhibited signs of overfitting.
+- The neural network exhibited signs of overfitting. Validation loss reached its minimum near epoch 11 and subsequently increased while training loss decreased.
 - Evaluation used a relatively small held-out test set.
 - No external clinical validation was performed.
+
+## Reproducibility
+
+The original experiments were reproduced in an isolated workspace using the pinned Python dependencies. The recorded optimization results and neural network evaluation metrics matched the historical results to the checked numerical precision.
+
+The automated test suite covers optimization and data preparation. Neural network training and evaluation were verified separately through full experimental execution.
 
 ## Future Improvements
 
@@ -169,6 +197,29 @@ preparation.
 The breast cancer classifier is intended exclusively for
 educational and experimental purposes. It is not a
 clinically validated diagnostic system.
+
+## Dataset Attribution
+
+The neural network experiments use the Wisconsin Diagnostic
+Breast Cancer dataset, accessed through scikit-learn.
+
+Original dataset creators: William H. Wolberg,
+W. Nick Street, and Olvi L. Mangasarian.
+
+References:
+
+- [UCI Machine Learning Repository](https://archive.ics.uci.edu/dataset/17/breast+cancer+wisconsin+diagnostic)
+- [Scikit-learn dataset documentation](https://scikit-learn.org/stable/modules/generated/sklearn.datasets.load_breast_cancer.html)
+
+## License
+
+Original project code and documentation are licensed under
+the [MIT License](LICENSE).
+
+Third-party datasets retain their respective ownership
+and applicable licensing terms. Permission to redistribute
+the Part 1 experimental dataset was confirmed with the
+course instructor.
 
 ## Author
 
